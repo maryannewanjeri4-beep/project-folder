@@ -1,9 +1,9 @@
 # Import functions from task_manager.task_utils package
 from task_manager.task_utils import (
     add_task,
-    mark_task_as_complete,
+    mark_task_complete,
     view_pending_tasks,
-    
+    view_progress,
 )
 
 
@@ -19,8 +19,10 @@ def main():
         choice = input("Enter your choice (1-5): ")
 
         if choice == "1":
+            title = input("Enter task title: ")
             description = input("Enter task description: ")
-            add_task(description)
+            due_date = input("Enter due date (YYYY-MM-DD): ")
+            add_task(title, description, due_date)
         elif choice == "2":
             task_id = input("Enter task ID: ")
             mark_task_complete(task_id)
@@ -33,6 +35,7 @@ def main():
             break
         else:
             print("Invalid choice. Please try again.")
+
 
 if __name__ == "__main__":
     main()

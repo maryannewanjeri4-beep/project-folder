@@ -1,23 +1,33 @@
 from datetime import datetime
 
+
 def validate_task_title(title):
-    if title.strip() == "":
+    if not isinstance(title, str) or title.strip() == "":
         print("Empty title")
         return False
-    else:
-        return True
-    
+    return True
+
+
 def validate_task_description(description):
-    if description.strip() == "":
+    if not isinstance(description, str) or description.strip() == "":
         print("Description cannot be empty")
         return False
-    else:
-        return True
+    return True
 
-    
+
 def validate_due_date(due_date):
-    if len(due_date) == 10 and due_date[4] == "-" and due_date[7] == "-":
-        return True
-    else:
+    if not isinstance(due_date, str) or len(due_date) != 10:
         print("Invalid date format. Please use YYYY-MM-DD.")
         return False
+
+    if due_date[4] != "-" or due_date[7] != "-":
+        print("Invalid date format. Please use YYYY-MM-DD.")
+        return False
+
+    try:
+        datetime.strptime(due_date, "%Y-%m-%d")
+    except ValueError:
+        print("Invalid date format. Please use YYYY-MM-DD.")
+        return False
+
+    return True
