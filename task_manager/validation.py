@@ -16,18 +16,12 @@ def validate_task_description(description):
 
 
 def validate_due_date(due_date):
-    if not isinstance(due_date, str) or len(due_date) != 10:
-        print("Invalid date format. Please use YYYY-MM-DD.")
-        return False
-
-    if due_date[4] != "-" or due_date[7] != "-":
-        print("Invalid date format. Please use YYYY-MM-DD.")
-        return False
-
     try:
-        datetime.strptime(due_date, "%Y-%m-%d")
-    except ValueError:
-        print("Invalid date format. Please use YYYY-MM-DD.")
-        return False
+        if len(due_date) == 10 and due_date[4] == "-" and due_date[7] == "-":
+            datetime.strptime(due_date, "%Y-%m-%d")
+            return True
+    except (TypeError, ValueError, IndexError):
+        pass
 
-    return True
+    print("Invalid date format. Please use YYYY-MM-DD.")
+    return False
